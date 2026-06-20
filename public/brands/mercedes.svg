@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Mercedes-Benz</title>
+  <defs>
+    <linearGradient id="silver" x1="20" x2="100" y1="18" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".36" stop-color="#d7dde5"/>
+      <stop offset=".68" stop-color="#8e99a8"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="34" x2="92" y1="96" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3c4553"/>
+      <stop offset=".5" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#6f7a89"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#silver)" stroke-width="7"/>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.8"/>
+  <path
+    fill="url(#shadow)"
+    d="M56.6 58.5 60 18.2l3.4 40.3 34.8 25.1-38.2-16.2-38.2 16.2 34.8-25.1Z"
+  />
+  <path
+    fill="#f8fafc"
+    fill-opacity=".78"
+    d="m60 18.2 3.4 40.3-3.4 8.9-3.4-8.9L60 18.2Z"
+  />
+  <path
+    fill="#c9d1dc"
+    d="M56.6 58.5 21.8 83.6l38.2-16.2-3.4-8.9Z"
+  />
+  <path
+    fill="#eef2f7"
+    d="m63.4 58.5 34.8 25.1L60 67.4l3.4-8.9Z"
+  />
+</svg>
