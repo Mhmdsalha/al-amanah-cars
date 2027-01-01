@@ -127,7 +127,6 @@ export function Footer() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-body-copy/60">
           <p>معرض الأمانة للسيارات</p>
-          <p>مشروع لعرض الأعمال: السيارات والأسعار وبيانات التواصل توضيحية.</p>
           <p dir="ltr">© {new Date().getFullYear()}</p>
         </div>
       </div>
