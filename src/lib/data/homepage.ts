@@ -95,14 +95,9 @@ async function getCategoryCounts() {
       },
       { electric: 0, german: 0, korean: 0 },
     );
-  } catch {
-    return seedCars.reduce<Record<CarCategory, number>>(
-      (accumulator, car) => {
-        accumulator[car.category] += 1;
-        return accumulator;
-      },
-      { electric: 0, german: 0, korean: 0 },
-    );
+  } catch (error) {
+    console.error("[homepage] getCategoryCounts failed", error);
+    return { electric: 0, german: 0, korean: 0 };
   }
 }
 
@@ -145,7 +140,7 @@ export async function getHomepageData(): Promise<HomepageData> {
     {
       count: newArrivals.length || Math.min(inventory.length, 8),
       href: "/cars",
-      image: newArrivals[0]?.images[0] ?? inventory[0]?.images[0] ?? "",
+      image: newArrivals[0]?.images[0] ?? inventory[0]?.images[0] ?? categoryImageMap.german,
       key: "arrivals",
       subtitle: "أحدث السيارات التي وصلت للمعرض",
       title: "وصل حديثاً",

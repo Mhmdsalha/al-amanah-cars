@@ -21,6 +21,7 @@ dev-server*.log
 prod-server*.log
 build-latest.log
 .next-start-*.log
+localtunnel-*.log
 
 # local env files
 .env*

@@ -18,6 +18,10 @@ function hasSupabaseEnv() {
   );
 }
 
+function logInventoryError(source: string, error: unknown) {
+  console.error(`[inventory] ${source} failed`, error);
+}
+
 function uniqueValues(values: string[]) {
   return Array.from(new Set(values.filter(Boolean)));
 }
@@ -96,13 +100,14 @@ export async function getInventory(limit = 48): Promise<Car[]> {
       .order("created_at", { ascending: false })
       .limit(limit);
 
-    if (error || !data?.length) {
-      return seedCars.slice(0, limit);
+    if (error) {
+      throw error;
     }
 
     return data as Car[];
-  } catch {
-    return seedCars.slice(0, limit);
+  } catch (error) {
+    logInventoryError("getInventory", error);
+    return [];
   }
 }
 
@@ -117,13 +122,14 @@ export async function getInventoryCount() {
       .from("cars")
       .select("*", { count: "exact", head: true });
 
-    if (error || typeof count !== "number" || count === 0) {
-      return seedCars.length;
+    if (error) {
+      throw error;
     }
 
-    return count;
-  } catch {
-    return seedCars.length;
+    return count ?? 0;
+  } catch (error) {
+    logInventoryError("getInventoryCount", error);
+    return 0;
   }
 }
 
@@ -140,8 +146,8 @@ export async function getFilterOptions(): Promise<InventoryFilterOptions> {
       .order("created_at", { ascending: false })
       .limit(200);
 
-    if (error || !data?.length) {
-      return seedFilterOptions();
+    if (error) {
+      throw error;
     }
 
     return {
@@ -149,8 +155,9 @@ export async function getFilterOptions(): Promise<InventoryFilterOptions> {
       fuelTypes: uniqueValues(data.map((item) => item.fuel_type)),
       transmissions: uniqueValues(data.map((item) => item.transmission)),
     };
-  } catch {
-    return seedFilterOptions();
+  } catch (error) {
+    logInventoryError("getFilterOptions", error);
+    return { brands: [], fuelTypes: [], transmissions: [] };
   }
 }
 
@@ -207,13 +214,14 @@ export async function getFilteredCars(filters: CarsFilters): Promise<Car[]> {
 
     const { data, error } = await query;
 
-    if (error || !data?.length) {
-      return filterCars(seedCars, filters);
+    if (error) {
+      throw error;
     }
 
     return data as Car[];
-  } catch {
-    return filterCars(seedCars, filters);
+  } catch (error) {
+    logInventoryError("getFilteredCars", error);
+    return [];
   }
 }
 
@@ -230,13 +238,14 @@ export async function getCarById(id: string): Promise<Car | null> {
       .eq("id", id)
       .maybeSingle();
 
-    if (error || !data) {
-      return seedCars.find((car) => car.id === id) ?? null;
+    if (error) {
+      throw error;
     }
 
-    return data as Car;
-  } catch {
-    return seedCars.find((car) => car.id === id) ?? null;
+    return data as Car | null;
+  } catch (error) {
+    logInventoryError("getCarById", error);
+    return null;
   }
 }
 

@@ -31,7 +31,6 @@ export function FinalCtaBand({
   image,
 }: FinalCtaBandProps) {
   const whatsappHref = createWhatsAppLink();
-  const isWhatsAppReady = whatsappHref !== "#";
 
   return (
     <section className={cn("relative overflow-hidden bg-navy-950 py-20", className)}>
@@ -71,22 +70,20 @@ export function FinalCtaBand({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-red-soft transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-              href={isWhatsAppReady ? whatsappHref : "/cars"}
-              rel={isWhatsAppReady ? "noreferrer" : undefined}
-              target={isWhatsAppReady ? "_blank" : undefined}
+              href={whatsappHref}
+              rel="noreferrer"
+              target="_blank"
             >
               <MessageCircle aria-hidden="true" size={18} />
               {buttonLabel}
             </Link>
 
-            {showroomInfo.phoneHref ? (
-              <Link
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/12 bg-white/5 px-5 py-3 text-sm font-bold text-body-copy transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                href={showroomInfo.phoneHref}
-              >
-                {showroomInfo.phoneDisplay}
-              </Link>
-            ) : null}
+            <Link
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/12 bg-white/5 px-5 py-3 text-sm font-bold text-body-copy transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+              href={showroomInfo.phoneHref}
+            >
+              {showroomInfo.phoneDisplay}
+            </Link>
           </div>
         </div>
 
