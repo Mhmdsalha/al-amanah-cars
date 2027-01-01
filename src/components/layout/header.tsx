@@ -17,6 +17,7 @@ const navItems = [
   { href: "/", label: "الرئيسية" },
   { href: "/cars", label: "السيارات" },
   { href: "/sell-your-car", label: "بيع سيارتك" },
+  { href: "/estimate", label: "تقدير السعر" },
   { href: "/about", label: "من نحن" },
 ];
 
@@ -46,12 +47,12 @@ export function Header() {
 
         <nav
           aria-label="التنقل الرئيسي"
-          className="col-start-2 row-start-1 hidden items-center gap-2 justify-self-center md:flex"
+          className="col-start-2 row-start-1 hidden items-center justify-self-center md:flex lg:gap-2"
           dir="rtl"
         >
           {navItems.map((item) => (
             <Link
-              className="rounded-lg px-3 py-2 text-sm font-bold text-body-copy/80 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold text-body-copy/80 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 lg:px-3"
               href={item.href}
               key={item.href}
             >
@@ -61,7 +62,7 @@ export function Header() {
         </nav>
 
         <Link
-          className="col-start-1 row-start-1 hidden min-h-10 items-center justify-center justify-self-start rounded-full bg-red-600 px-5 py-2 text-sm font-bold text-white shadow-red-soft transition duration-200 ease-out hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] md:inline-flex"
+          className="col-start-1 row-start-1 hidden min-h-10 items-center justify-center justify-self-start whitespace-nowrap rounded-full bg-red-600 px-5 py-2 text-sm font-bold text-white shadow-red-soft transition duration-200 ease-out hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] md:inline-flex"
           dir="rtl"
           href={whatsappHref}
           rel="noreferrer"

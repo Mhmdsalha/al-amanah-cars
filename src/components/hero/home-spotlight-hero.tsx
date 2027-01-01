@@ -201,8 +201,8 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
                   كل السيارات
                   <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
                 </Link>
-                <Link className="inline-flex min-h-11 items-center gap-2 underline-offset-8 hover:underline" href="/sell-your-car">
-                  بيع سيارتك
+                <Link className="inline-flex min-h-11 items-center gap-2 underline-offset-8 hover:underline" href="/estimate">
+                  قدّر سعر سيارتك
                   <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
                 </Link>
               </div>

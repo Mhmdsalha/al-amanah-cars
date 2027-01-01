@@ -1,34 +1,14 @@
 import { NextResponse } from "next/server";
 import { answerVisitor } from "@/lib/chat/assistant";
-import { GeminiError } from "@/lib/chat/gemini";
-import { isRateLimited } from "@/lib/chat/rate-limit";
 import { type ChatRequest, type ChatTurn, maxHistoryTurns, maxMessageLength } from "@/lib/chat/types";
 import { getInventory } from "@/lib/data/inventory";
+import { fail, failFromError, isVisitorLimited, rejectAiRequest } from "@/lib/utils/ai-request";
 
 export const maxDuration = 30;
 
 const maxBodyLength = 20_000;
 const maxReplyLength = 2000;
 const maxInventory = 60;
-
-// Google's terms require the paid tier for visitors in the EEA, Switzerland, and the UK.
-const paidTierCountries = new Set(
-  "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB".split(" "),
-);
-
-function fail(error: string, status: number) {
-  return NextResponse.json({ error }, { status });
-}
-
-function isSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-
-  try {
-    return Boolean(origin) && new URL(origin as string).host === request.headers.get("host");
-  } catch {
-    return false;
-  }
-}
 
 function parseTurn(value: unknown): ChatTurn | null {
   const { carIds, role, text } = (value ?? {}) as Record<string, unknown>;
@@ -79,20 +59,10 @@ function parseRequest(body: string): ChatRequest | null {
 }
 
 export async function POST(request: Request) {
-  if (!process.env.GEMINI_API_KEY?.trim()) {
-    return fail("unavailable", 503);
-  }
+  const rejection = rejectAiRequest(request, maxBodyLength);
 
-  if (!isSameOrigin(request)) {
-    return fail("forbidden", 403);
-  }
-
-  if (paidTierCountries.has(request.headers.get("x-vercel-ip-country") ?? "")) {
-    return fail("region", 451);
-  }
-
-  if (Number(request.headers.get("content-length") ?? 0) > maxBodyLength) {
-    return fail("invalid", 413);
+  if (rejection) {
+    return rejection;
   }
 
   const chatRequest = parseRequest((await request.text()).slice(0, maxBodyLength));
@@ -101,20 +71,13 @@ export async function POST(request: Request) {
     return fail("invalid", 400);
   }
 
-  if (isRateLimited(request.headers.get("x-real-ip") ?? "local")) {
+  if (isVisitorLimited(request)) {
     return fail("busy", 429);
   }
 
   try {
     return NextResponse.json(await answerVisitor(chatRequest, await getInventory(maxInventory)));
   } catch (error) {
-    // The message only names the failure. Visitors' text is never logged.
-    console.error("[chat]", error instanceof Error ? error.message : "unknown error");
-
-    if (error instanceof GeminiError && (error.status === 429 || error.status >= 500)) {
-      return fail("busy", error.status === 429 ? 429 : 503);
-    }
-
-    return fail("failed", 502);
+    return failFromError("chat", error);
   }
 }

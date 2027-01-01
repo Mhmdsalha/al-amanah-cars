@@ -31,7 +31,7 @@ export function SellYourCarHero() {
               </Link>
             </Button>
             <Button asChild className="rounded-full px-6" variant="outline">
-              <Link href="/cars">تصفّح المعروض الآن</Link>
+              <Link href="/estimate">قدّر سعر سيارتك</Link>
             </Button>
           </div>
         </div>

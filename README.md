@@ -14,6 +14,7 @@ Al Amanah Cars is designed for a dealership or showroom that needs a fast, moder
 - Inventory listing page with filters for brand, category, year, price, mileage, fuel type, and transmission.
 - Vehicle detail pages with specs, pricing, WhatsApp inquiry links, and related vehicles.
 - Sell-your-car page with a guided submission-oriented experience.
+- Price estimate page that compares a car with similar demo references and shows a range. Gemini only turns a typed description into form fields; the price is calculated in code.
 - About page with showroom positioning, contact details, and trust messaging.
 - Optional Supabase integration with local seed-data fallback.
 - Production-ready Next.js build configuration.
@@ -97,6 +98,8 @@ NEXT_PUBLIC_INSTAGRAM_URL=
 NEXT_PUBLIC_FACEBOOK_URL=
 ```
 
+The prices in `src/lib/data/price-references.json` are invented for the demo. Replace them with real listings before using the estimates for anything real.
+
 The app works without Supabase credentials by falling back to the seeded inventory data in `src/lib/data/seed-cars.ts`.
 
 ## Supabase Setup
@@ -122,6 +125,8 @@ npm run dev
 npm run build
 npm run start
 npm run type-check
+npm test                                        # estimate engine, including its measured error
+node scripts/generate-price-references.mjs      # rewrites the demo prices
 ```
 
 ## Deployment
