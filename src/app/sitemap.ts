@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cars = await getInventory(maxListedCars);
 
   return [
-    ...["", "/cars", "/sell-your-car", "/estimate", "/about"].map((path) => ({ url: `${siteUrl}${path}` })),
+    ...["", "/cars", "/sell-your-car", "/estimate", "/compare", "/about"].map((path) => ({ url: `${siteUrl}${path}` })),
     ...cars.map((car) => ({ url: `${siteUrl}/cars/${car.id}` })),
   ];
 }

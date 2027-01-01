@@ -15,6 +15,7 @@ Al Amanah Cars is designed for a dealership or showroom that needs a fast, moder
 - Vehicle detail pages with specs, pricing, WhatsApp inquiry links, and related vehicles.
 - Sell-your-car page with a guided submission-oriented experience.
 - Price estimate page that compares a car with similar demo references and shows a range. Gemini only turns a typed description into form fields; the price is calculated in code.
+- Favorites saved on the visitor's device, without an account, and a shareable comparison of up to three cars.
 - About page with showroom positioning, contact details, and trust messaging.
 - Optional Supabase integration with local seed-data fallback.
 - Production-ready Next.js build configuration.
