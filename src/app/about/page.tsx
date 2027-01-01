@@ -26,7 +26,8 @@ import { showroomInfo } from "@/lib/site";
 import { createWhatsAppLink } from "@/lib/utils/whatsapp-link";
 
 export const metadata: Metadata = {
-  title: "من نحن | معرض الأمانة للسيارات",
+  alternates: { canonical: "/about" },
+  title: "من نحن",
   description:
     "تعرف على قصة معرض الأمانة للسيارات، تطور الشركة، شرائح العملاء، وطريقة الإدارة في اختيار وعرض السيارات بثقة.",
 };
@@ -189,7 +190,7 @@ export default async function AboutPage() {
                       {stat.value.toLocaleString("en-US")}
                       {stat.suffix ?? ""}
                     </p>
-                    <p className="mt-3 text-sm font-medium text-body-copy/62">{getStatLabel(stat.label)}</p>
+                    <p className="mt-3 text-sm font-medium text-body-copy/70">{getStatLabel(stat.label)}</p>
                   </div>
                 ))}
               </div>

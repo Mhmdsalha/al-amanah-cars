@@ -14,7 +14,7 @@ export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
   const { ref, style } = useScrollReveal<HTMLDivElement>({ delayMs });
 
   return (
-    <div ref={ref} className={cn(className)} style={style}>
+    <div ref={ref} className={cn(className)} data-reveal="" style={style}>
       {children}
     </div>
   );
