@@ -23,8 +23,9 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
   const supportingCars = cars.slice(1, 4);
   const heroVideoMp4Src =
     process.env.NEXT_PUBLIC_HERO_VIDEO_MP4_URL?.trim() ||
-    "/videos/hero-drive-1080.mp4";
+    "/videos/hero-drive-720.mp4";
   const heroVideoWebmSrc = process.env.NEXT_PUBLIC_HERO_VIDEO_WEBM_URL;
+  const [canLoadVideo, setCanLoadVideo] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [hasVideoFailed, setHasVideoFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -53,7 +54,20 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
       });
   }, []);
 
+  // The still image is enough on phones, on data-saver connections, and for reduced motion.
   useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const isWideScreen = window.matchMedia("(min-width: 768px)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    setCanLoadVideo(isWideScreen && !prefersReducedMotion && !connection?.saveData);
+  }, []);
+
+  useEffect(() => {
+    if (!canLoadVideo) {
+      return undefined;
+    }
+
     const retryTimer = window.setTimeout(playHeroVideo, 420);
 
     playHeroVideo();
@@ -70,7 +84,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
       window.clearTimeout(retryTimer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [heroVideoMp4Src, playHeroVideo]);
+  }, [canLoadVideo, heroVideoMp4Src, playHeroVideo]);
 
   if (!activeCar) {
     return null;
@@ -126,32 +140,33 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
           />
         ) : null}
 
-        <video
-          autoPlay
-          className={`absolute inset-0 h-full w-full object-cover object-[center_82%] transition-opacity duration-700 ${
-            isVideoReady && !hasVideoFailed ? "opacity-100" : "opacity-0"
-          }`}
-          disablePictureInPicture
-          disableRemotePlayback
-          loop
-          muted
-          onCanPlay={playHeroVideo}
-          onCanPlayThrough={playHeroVideo}
-          onError={() => {
-            setHasVideoFailed(true);
-            setIsVideoReady(false);
-          }}
-          onLoadedData={() => setIsVideoReady(true)}
-          onLoadedMetadata={playHeroVideo}
-          onPlaying={() => setIsVideoReady(true)}
-          playsInline
-          poster={activeCar.images[0]}
-          preload="auto"
-          ref={videoRef}
-        >
-          {heroVideoWebmSrc ? <source src={heroVideoWebmSrc} type="video/webm" /> : null}
-          <source src={heroVideoMp4Src} type="video/mp4" />
-        </video>
+        {canLoadVideo ? (
+          <video
+            autoPlay
+            className={`absolute inset-0 h-full w-full object-cover object-[center_82%] transition-opacity duration-700 ${
+              isVideoReady && !hasVideoFailed ? "opacity-100" : "opacity-0"
+            }`}
+            disablePictureInPicture
+            disableRemotePlayback
+            loop
+            muted
+            onCanPlay={playHeroVideo}
+            onCanPlayThrough={playHeroVideo}
+            onError={() => {
+              setHasVideoFailed(true);
+              setIsVideoReady(false);
+            }}
+            onLoadedData={() => setIsVideoReady(true)}
+            onLoadedMetadata={playHeroVideo}
+            onPlaying={() => setIsVideoReady(true)}
+            playsInline
+            preload="auto"
+            ref={videoRef}
+          >
+            {heroVideoWebmSrc ? <source src={heroVideoWebmSrc} type="video/webm" /> : null}
+            <source src={heroVideoMp4Src} type="video/mp4" />
+          </video>
+        ) : null}
 
         <div className="absolute inset-0 bg-[linear-gradient(100deg,_rgba(11,18,32,0.76)_0%,_rgba(11,18,32,0.34)_42%,_rgba(11,18,32,0.04)_74%,_rgba(11,18,32,0.46)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_22%,_rgba(220,38,38,0.18),_transparent_18rem)]" />
