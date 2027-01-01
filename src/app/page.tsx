@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { FeaturedVehiclesSection } from "@/components/home/featured-vehicles-section";
 import { HeroSection } from "@/components/home/hero-section";
@@ -9,6 +10,10 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { getHomepageData } from "@/lib/data/homepage";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const homepageData = await getHomepageData();
@@ -23,9 +28,7 @@ export default async function HomePage() {
       <main className="min-h-screen overflow-x-hidden bg-navy-950 text-body-copy">
         <HeroSection cars={homepageData.featuredCars} />
         <LogoMarquee brands={homepageData.brands} />
-        <div id="showcase">
-          <CategoryShowcase categories={homepageData.categories} />
-        </div>
+        <CategoryShowcase categories={homepageData.categories} />
         <NewArrivalsSection
           badge=""
           cars={homepageData.newArrivals}

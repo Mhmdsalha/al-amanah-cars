@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CarSearchForm } from "@/components/cars/car-search-form";
+import { PriceChips } from "@/components/cars/price-chips";
 import { getStaggerDelay } from "@/lib/design/motion";
 import type { Car } from "@/lib/types/car";
 import { formatPrice } from "@/lib/utils/format-price";
@@ -173,7 +174,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
           />
         </div>
 
-        <div className="relative grid min-h-[29rem] content-between gap-6 p-5 md:min-h-[31rem] md:p-7 lg:p-8">
+        <div className="relative grid min-h-[26rem] content-between gap-6 p-5 md:min-h-[31rem] md:p-7 lg:p-8">
           <div className="grid min-w-0 max-w-[38rem] content-center gap-5 text-start">
             <div className="grid gap-4">
               <h1
@@ -188,32 +189,28 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
                 className="hero-enter max-w-[30rem] text-sm leading-7 text-body-copy/78 md:text-base md:leading-8"
                 style={getHeroEnterStyle(getStaggerDelay(2))}
               >
-                اختيارات واضحة، أسعار مباشرة، وسيارات جاهزة للزيارة والمقارنة.
+                ابحث بالماركة أو الموديل، أو ابدأ من ميزانيتك بالدينار.
               </p>
             </div>
 
-            <div
-              className="hero-enter grid gap-3 sm:flex sm:flex-wrap sm:items-center"
-              style={getHeroEnterStyle(getStaggerDelay(3))}
-            >
-              <Button asChild className="min-h-12 w-full rounded-full px-6 text-base sm:w-auto">
-                <Link href="/cars">
-                  تصفح السيارات
-                  <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={18} />
+            <div className="hero-enter grid min-w-0 gap-3" style={getHeroEnterStyle(getStaggerDelay(3))}>
+              <CarSearchForm />
+              <PriceChips />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-bold text-white">
+                <Link className="inline-flex min-h-11 items-center gap-2 underline-offset-8 hover:underline" href="/cars">
+                  كل السيارات
+                  <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
                 </Link>
-              </Button>
-
-              <Link
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/10 px-5 text-sm font-bold text-body-copy transition hover:bg-white/5 sm:w-auto"
-                href={`/cars/${activeCar.id}`}
-              >
-                استكشف السيارة المميزة
-              </Link>
+                <Link className="inline-flex min-h-11 items-center gap-2 underline-offset-8 hover:underline" href="/sell-your-car">
+                  بيع سيارتك
+                  <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
+                </Link>
+              </div>
             </div>
           </div>
 
           <div
-            className="hero-enter grid w-full max-w-[36rem] gap-4 rounded-[1.7rem] border border-white/12 bg-navy-950/34 p-4 shadow-glass-soft backdrop-blur-sm lg:justify-self-start"
+            className="hero-enter hidden w-full max-w-[36rem] gap-4 md:grid rounded-[1.7rem] border border-white/12 bg-navy-950/34 p-4 shadow-glass-soft backdrop-blur-sm lg:justify-self-start"
             style={getHeroEnterStyle(getStaggerDelay(4))}
           >
             <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -231,7 +228,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
               </div>
 
               <div className="grid gap-2 text-start">
-                <p className="text-sm font-bold text-red-600">{activeCar.brand}</p>
+                <p className="text-sm font-bold text-red-500">{activeCar.brand}</p>
                 <h2 className="font-heading text-2xl font-bold leading-tight text-white md:text-3xl">
                   {activeCar.title}
                 </h2>
@@ -244,7 +241,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
                   className="rounded-[1.15rem] border border-white/10 bg-navy-950/46 px-4 py-2.5 backdrop-blur"
                   key={metric.label}
                 >
-                  <p className="mb-1 text-sm font-medium text-body-copy/58">{metric.label}</p>
+                  <p className="mb-1 text-sm font-medium text-body-copy/70">{metric.label}</p>
                   <p className="text-lg font-bold text-white">{metric.value}</p>
                 </div>
               ))}

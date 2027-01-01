@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Camera, CircleDollarSign, FileText, MessageCircle } from "lucide-react";
 import { SellYourCarHero } from "@/components/hero/sell-your-car-hero";
@@ -6,6 +7,12 @@ import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { RedDotHeading } from "@/components/shared/red-dot-heading";
 import { createWhatsAppLink } from "@/lib/utils/whatsapp-link";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/sell-your-car" },
+  description: "جهّز صور سيارتك وحالتها وسعرها المتوقع، وأرسلها عبر واتساب لنراجعها ونعود إليك.",
+  title: "بيع سيارتك",
+};
 
 const steps = [
   {
@@ -71,7 +78,7 @@ export default function SellYourCarPage() {
           <div className="mx-auto grid max-w-7xl gap-6 px-4 md:px-8 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="glass-panel grid content-between gap-8 rounded-[calc(var(--radius)+0.25rem)] p-6 text-start md:p-8">
               <div className="grid gap-5">
-                <p className="text-sm font-bold text-red-600">الخطوة المختصرة</p>
+                <p className="text-sm font-bold text-red-500">الخطوة المختصرة</p>
                 <h2 className="max-w-[36rem] font-heading text-4xl font-bold leading-[1.15] text-white md:text-6xl">
                   أرسل الأساسيات،
                   <span className="block text-body-copy/72">ونرجعلك بالقرار.</span>
@@ -100,7 +107,7 @@ export default function SellYourCarPage() {
             <div className="glass-panel grid gap-5 rounded-[calc(var(--radius)+0.25rem)] p-6 text-start md:p-8">
               <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-5">
                 <div className="grid gap-2">
-                  <p className="text-sm font-bold text-red-600">الصافي</p>
+                  <p className="text-sm font-bold text-red-500">الصافي</p>
                   <h3 className="font-heading text-3xl font-bold text-white md:text-4xl">أرسل هذه فقط</h3>
                 </div>
                 <span className="text-5xl font-bold text-white/10" dir="ltr">05</span>
@@ -109,7 +116,7 @@ export default function SellYourCarPage() {
               <div className="grid gap-1">
                 {checklistItems.map((item, index) => (
                   <div className="grid grid-cols-[3rem_1fr] items-center gap-4 border-b border-white/10 py-4 last:border-b-0" key={item}>
-                    <span className="text-sm font-bold text-red-600" dir="ltr">
+                    <span className="text-sm font-bold text-red-500" dir="ltr">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <p className="text-lg font-bold text-white">{item}</p>

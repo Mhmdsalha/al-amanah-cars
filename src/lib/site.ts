@@ -4,6 +4,12 @@ function normalizePhone(value: string) {
   return value.replace(/[^\d+]/g, "");
 }
 
+// Vercel sets the production domain on every deployment, previews included.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "al-amanah-cars.vercel.app";
+
+export const siteName = "معرض الأمانة للسيارات";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || `https://${productionHost}`;
+
 // Placeholder contact details for the demo. Jordan has no 070 mobile prefix, so the number reaches nobody.
 const phone =
   process.env.NEXT_PUBLIC_SHOWROOM_PHONE?.trim() ||

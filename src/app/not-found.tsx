@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "الصفحة غير موجودة | معرض الأمانة للسيارات",
+  title: "الصفحة غير موجودة",
 };
 
 export default function NotFound() {

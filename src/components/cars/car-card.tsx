@@ -60,10 +60,10 @@ export function CarCard({
   const titleBlockClass = hideBrand
     ? isCompact
       ? "min-h-[3.4rem]"
-      : "min-h-[4rem]"
+      : "md:min-h-[4rem]"
     : isCompact
       ? "min-h-[4.35rem]"
-      : "min-h-[4.75rem]";
+      : "md:min-h-[4.75rem]";
 
   return (
     <Card
@@ -88,7 +88,7 @@ export function CarCard({
                 src={primaryImage}
               />
             ) : (
-              <div className="grid h-full place-items-center bg-gradient-to-br from-navy-950 to-navy-800 text-sm font-bold text-body-copy/50">
+              <div className="grid h-full place-items-center bg-gradient-to-br from-navy-950 to-navy-800 text-sm font-bold text-body-copy/70">
                 صورة السيارة
               </div>
             )}
@@ -113,32 +113,32 @@ export function CarCard({
                 <h3
                   className={cn(
                     "line-clamp-2 break-words font-heading font-bold leading-[1.32] text-white",
-                    isCompact ? "min-h-[3.35rem] text-xl" : "min-h-[4rem] text-2xl",
+                    isCompact ? "min-h-[3.35rem] text-xl" : "text-2xl md:min-h-[4rem]",
                   )}
                 >
                   {car.title}
                 </h3>
               </div>
-              {hideBrand ? null : <p className="text-sm font-bold text-red-600">{car.brand}</p>}
+              {hideBrand ? null : <p className="text-sm font-bold text-red-500">{car.brand}</p>}
             </div>
 
             <div className="h-px w-16 bg-white/12" />
 
             <div className={cn("grid grid-cols-3 gap-2 text-center text-body-copy/70", isCompact ? "text-xs" : "text-sm")}>
               <div className={cn("rounded-[calc(var(--radius)-0.45rem)] border border-white/10 px-2", isCompact ? "py-1.5" : "py-2")}>
-                <p className="text-xs text-body-copy/50">الموديل</p>
+                <p className="text-xs text-body-copy/70">الموديل</p>
                 <p className="mt-1 font-bold text-white" dir="ltr">
                   {car.year}
                 </p>
               </div>
               <div className={cn("rounded-[calc(var(--radius)-0.45rem)] border border-white/10 px-2", isCompact ? "py-1.5" : "py-2")}>
-                <p className="text-xs text-body-copy/50">الممشى</p>
+                <p className="text-xs text-body-copy/70">الممشى</p>
                 <p className="mt-1 font-bold text-white" dir="ltr">
                   {car.mileage.toLocaleString("en-US")}
                 </p>
               </div>
               <div className={cn("rounded-[calc(var(--radius)-0.45rem)] border border-white/10 px-2", isCompact ? "py-1.5" : "py-2")}>
-                <p className="text-xs text-body-copy/50">الوقود</p>
+                <p className="text-xs text-body-copy/70">الوقود</p>
                 <p className="mt-1 truncate font-bold text-white">{car.fuel_type}</p>
               </div>
             </div>
@@ -149,8 +149,8 @@ export function CarCard({
       <CardFooter className={cn("mt-auto grid border-t border-white/10", isCompact ? "gap-3 px-4 py-3" : "gap-4 px-5 py-4")}>
         <div className="flex items-end justify-between gap-4">
           <div className="grid gap-1">
-            <p className="text-xs font-bold text-body-copy/50">السعر الحالي</p>
-            <p className={cn("font-bold text-red-600", isCompact ? "text-xl" : "text-2xl")} dir="ltr">
+            <p className="text-xs font-bold text-body-copy/70">السعر الحالي</p>
+            <p className={cn("whitespace-nowrap font-bold text-red-500", isCompact ? "text-xl" : "text-2xl")} dir="ltr">
               {formatPrice(car.price)}
             </p>
           </div>

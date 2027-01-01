@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Tajawal } from "next/font/google";
+import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const headingFont = IBM_Plex_Sans_Arabic({
@@ -17,8 +18,11 @@ const bodyFont = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: "معرض الأمانة للسيارات",
-  description: "منصة عربية لعرض وبيع السيارات بثقة.",
+  description: "سيارات ألمانية وكورية وكهربائية مختارة في عمّان، مع السعر والممشى والصور لكل سيارة.",
+  metadataBase: new URL(siteUrl),
+  openGraph: { locale: "ar_JO", siteName, type: "website" },
+  title: { default: siteName, template: `%s | ${siteName}` },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -28,7 +32,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

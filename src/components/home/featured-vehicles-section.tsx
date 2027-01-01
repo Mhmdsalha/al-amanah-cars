@@ -26,7 +26,7 @@ function CarMetaLine({ car }: { car: Car }) {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-5 border-b border-white/10 py-3 last:border-b-0">
-      <dt className="text-sm font-medium text-body-copy/62">{label}</dt>
+      <dt className="text-sm font-medium text-body-copy/70">{label}</dt>
       <dd className="whitespace-nowrap text-lg font-bold text-white" dir="ltr">
         {value}
       </dd>
@@ -90,7 +90,6 @@ export function FeaturedVehiclesSection({ cars }: FeaturedVehiclesSectionProps) 
                   alt={primaryCar.title}
                   className="object-cover transition duration-700 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100"
                   fill
-                  priority
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   src={primaryCar.images[0]}
                 />
@@ -99,7 +98,7 @@ export function FeaturedVehiclesSection({ cars }: FeaturedVehiclesSectionProps) 
 
               <div className="grid content-between gap-7 p-6 md:p-8">
                 <div className="grid gap-5">
-                  <p className="text-sm font-bold text-red-600">{primaryCar.brand}</p>
+                  <p className="text-sm font-bold text-red-500">{primaryCar.brand}</p>
                   <CarTitle size="lg">{primaryCar.title}</CarTitle>
                   {primaryCar.description ? (
                     <p className="max-w-[31rem] text-sm leading-8 text-body-copy/74">
@@ -143,13 +142,13 @@ export function FeaturedVehiclesSection({ cars }: FeaturedVehiclesSectionProps) 
 
                   <div className="grid min-h-[14.5rem] content-between gap-5 p-5">
                     <div className="grid gap-3">
-                      <p className="text-sm font-bold text-red-600">{car.brand}</p>
+                      <p className="text-sm font-bold text-red-500">{car.brand}</p>
                       <CarTitle>{car.title}</CarTitle>
                       <CarMetaLine car={car} />
                     </div>
 
                     <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-4">
-                      <p className="whitespace-nowrap text-xl font-bold text-red-600" dir="ltr">
+                      <p className="whitespace-nowrap text-xl font-bold text-red-500" dir="ltr">
                         {formatPrice(car.price)}
                       </p>
                       <span className="inline-flex items-center gap-2 text-sm font-bold text-body-copy transition group-hover:text-white">

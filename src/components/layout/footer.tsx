@@ -79,7 +79,7 @@ export function Footer() {
                       <Icon aria-hidden="true" size={16} />
                     </span>
                     <div className="grid gap-1">
-                      <p className="text-xs font-bold text-body-copy/52">{item.label}</p>
+                      <p className="text-xs font-bold text-body-copy/70">{item.label}</p>
                       {item.label === "الهاتف" ? (
                         <Link className="text-sm leading-7 text-body-copy/78 transition hover:text-white" href={showroomInfo.phoneHref}>
                           {item.value}
@@ -125,7 +125,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-body-copy/60">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-body-copy/70">
           <p>معرض الأمانة للسيارات</p>
           <p dir="ltr">© {new Date().getFullYear()}</p>
         </div>
