@@ -233,6 +233,38 @@ export async function getCarById(id: string): Promise<Car | null> {
   }
 }
 
+const uuidPattern = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i;
+
+/** Returns the cars that still exist, in the order asked for, or null when they could not be loaded. */
+export async function getCarsByIds(ids: string[]): Promise<Car[] | null> {
+  let cars: Car[] = seedCars;
+
+  if (hasSupabaseEnv()) {
+    // One malformed id, such as an old demo id saved on a visitor's device, would fail the whole query.
+    const validIds = ids.filter((id) => uuidPattern.test(id));
+
+    if (!validIds.length) {
+      return [];
+    }
+
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase.from("cars").select(carSelectFields).in("id", validIds);
+
+      if (error) {
+        throw error;
+      }
+
+      cars = data as Car[];
+    } catch (error) {
+      logInventoryError("getCarsByIds", error);
+      return null;
+    }
+  }
+
+  return ids.flatMap((id) => cars.find((car) => car.id === id) ?? []);
+}
+
 export async function getRelatedCars(currentCar: Car, limit = 4) {
   const inventory = await getInventory(24);
 

@@ -2,9 +2,10 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fuel, MessageCircle, Palette, Phone, ShieldCheck } from "lucide-react";
+import { Columns3, Fuel, MessageCircle, Palette, Phone, ShieldCheck } from "lucide-react";
 import { CarCard } from "@/components/cars/car-card";
 import { CarGallery } from "@/components/cars/car-gallery";
+import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -12,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { getCarById, getRelatedCars } from "@/lib/data/inventory";
 import { showroomInfo, siteUrl } from "@/lib/site";
 import type { Car } from "@/lib/types/car";
+import { createCompareHref } from "@/lib/utils/compare";
 import { formatPrice } from "@/lib/utils/format-price";
 import { createWhatsAppLink } from "@/lib/utils/whatsapp-link";
 
@@ -120,6 +122,15 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                   <p className="whitespace-nowrap text-start text-3xl font-bold text-white md:text-4xl">
                     <span dir="ltr">{formatPrice(car.price)}</span>
                   </p>
+                  <div className="grid grid-cols-2 gap-3 pt-2">
+                    <FavoriteButton carId={car.id} carTitle={car.title} hasText />
+                    <Button asChild className="rounded-full" variant="outline">
+                      <Link href={createCompareHref([car.id])}>
+                        <Columns3 aria-hidden="true" size={20} />
+                        قارنها
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
 
                 <div className="hidden gap-3 lg:grid">

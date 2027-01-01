@@ -9,6 +9,8 @@ const footerLinks = [
   { href: "/cars", label: "السيارات" },
   { href: "/sell-your-car", label: "بيع سيارتك" },
   { href: "/estimate", label: "تقدير السعر" },
+  { href: "/compare", label: "مقارنة السيارات" },
+  { href: "/favorites", label: "المفضلة" },
   { href: "/about", label: "من نحن" },
 ];
 

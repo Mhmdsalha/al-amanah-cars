@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Flag, MessageCircle, Sparkles, Zap } from "lucide-react";
+import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -68,7 +69,7 @@ export function CarCard({
   return (
     <Card
       className={cn(
-        "group grid h-full grid-rows-[1fr_auto] overflow-hidden rounded-[calc(var(--radius)+0.125rem)] border-white/10 bg-[linear-gradient(180deg,_rgba(22,34,59,0.98)_0%,_rgba(11,18,32,0.98)_100%)] text-start transition duration-300 ease-out hover:-translate-y-1 hover:shadow-red-soft motion-reduce:hover:translate-y-0",
+        "group relative grid h-full grid-rows-[1fr_auto] overflow-hidden rounded-[calc(var(--radius)+0.125rem)] border-white/10 bg-[linear-gradient(180deg,_rgba(22,34,59,0.98)_0%,_rgba(11,18,32,0.98)_100%)] text-start transition duration-300 ease-out hover:-translate-y-1 hover:shadow-red-soft motion-reduce:hover:translate-y-0",
         isCompact ? "min-h-[27rem]" : "min-h-[33rem]",
         className,
       )}
@@ -145,6 +146,12 @@ export function CarCard({
           </div>
         </CardContent>
       </Link>
+
+      <FavoriteButton
+        carId={car.id}
+        carTitle={car.title}
+        className={cn("absolute z-10", isCompact ? "left-6 top-6" : "left-7 top-7")}
+      />
 
       <CardFooter className={cn("mt-auto grid border-t border-white/10", isCompact ? "gap-3 px-4 py-3" : "gap-4 px-5 py-4")}>
         <div className="flex items-end justify-between gap-4">
