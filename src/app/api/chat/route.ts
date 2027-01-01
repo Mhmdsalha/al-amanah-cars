@@ -111,6 +111,10 @@ export async function POST(request: Request) {
     // The message only names the failure. Visitors' text is never logged.
     console.error("[chat]", error instanceof Error ? error.message : "unknown error");
 
-    return error instanceof GeminiError && error.status === 429 ? fail("busy", 429) : fail("failed", 502);
+    if (error instanceof GeminiError && (error.status === 429 || error.status >= 500)) {
+      return fail("busy", error.status === 429 ? 429 : 503);
+    }
+
+    return fail("failed", 502);
   }
 }
