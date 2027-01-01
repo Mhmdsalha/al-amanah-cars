@@ -43,7 +43,6 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
   const relatedCars = await getRelatedCars(car, 4);
   const whatsappHref = createWhatsAppLink(car.title);
-  const inquiryHref = whatsappHref === "#" ? "/about" : whatsappHref;
   const primaryImage = car.images[0];
 
   return (
@@ -120,7 +119,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
                 <div className="grid gap-3">
                   <Button asChild className="w-full rounded-full">
-                    <Link href={inquiryHref} rel={whatsappHref === "#" ? undefined : "noreferrer"} target={whatsappHref === "#" ? undefined : "_blank"}>
+                    <Link href={whatsappHref} rel="noreferrer" target="_blank">
                       <MessageCircle aria-hidden="true" size={18} />
                       استفسر عبر واتساب
                     </Link>
@@ -203,7 +202,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
         ) : null}
       </main>
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton carTitle={car.title} />
     </>
   );
 }

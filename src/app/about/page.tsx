@@ -156,7 +156,6 @@ function getStatLabel(label: string) {
 export default async function AboutPage() {
   const homepageData = await getHomepageData();
   const whatsappHref = createWhatsAppLink();
-  const contactHref = whatsappHref !== "#" ? whatsappHref : "/cars";
   const brandHighlights = Object.values(brandAssets).slice(0, 7);
 
   return (
@@ -205,9 +204,9 @@ export default async function AboutPage() {
                 </Link>
                 <Link
                   className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/12 bg-white/5 px-6 py-3 text-sm font-bold text-body-copy transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                  href={contactHref}
-                  rel={whatsappHref !== "#" ? "noreferrer" : undefined}
-                  target={whatsappHref !== "#" ? "_blank" : undefined}
+                  href={whatsappHref}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   تحدث معنا
                 </Link>
@@ -489,9 +488,9 @@ export default async function AboutPage() {
               <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
                 <Link
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-red-soft transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:w-auto"
-                  href={contactHref}
-                  rel={whatsappHref !== "#" ? "noreferrer" : undefined}
-                  target={whatsappHref !== "#" ? "_blank" : undefined}
+                  href={whatsappHref}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   ابدأ عبر واتساب
                   <MessageCircle aria-hidden="true" size={18} />

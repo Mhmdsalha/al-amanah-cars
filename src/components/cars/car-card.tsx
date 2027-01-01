@@ -49,7 +49,6 @@ export function CarCard({
   const badgeContent = buildBadgeContent(car);
   const BadgeIcon = badgeContent.icon;
   const whatsappHref = createWhatsAppLink(car.title);
-  const inquiryHref = whatsappHref === "#" ? "/about" : whatsappHref;
   const isCompact = size === "compact";
   const imageAspectClass = isCompact
     ? imageAspect === "tall"
@@ -174,9 +173,9 @@ export function CarCard({
             "inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/35 px-4 text-sm font-bold text-[#25D366] transition hover:border-[#25D366] hover:bg-[#25D366]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600",
             isCompact ? "min-h-10" : "min-h-11",
           )}
-          href={inquiryHref}
-          rel={whatsappHref === "#" ? undefined : "noreferrer"}
-          target={whatsappHref === "#" ? undefined : "_blank"}
+          href={whatsappHref}
+          rel="noreferrer"
+          target="_blank"
         >
           <MessageCircle aria-hidden="true" size={18} />
           استفسار واتساب

@@ -22,7 +22,6 @@ const navItems = [
 
 export function Header() {
   const whatsappHref = createWhatsAppLink();
-  const contactHref = whatsappHref === "#" ? "/about" : whatsappHref;
 
   return (
     <header className="sticky top-0 z-40 bg-[radial-gradient(circle_at_top_right,_rgba(220,38,38,0.18),_transparent_20rem),linear-gradient(135deg,_#0B1220_0%,_#101A2E_46%,_#16223B_100%)]">
@@ -64,9 +63,9 @@ export function Header() {
         <Link
           className="col-start-1 row-start-1 hidden min-h-10 items-center justify-center justify-self-start rounded-full bg-red-600 px-5 py-2 text-sm font-bold text-white shadow-red-soft transition duration-200 ease-out hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] md:inline-flex"
           dir="rtl"
-          href={contactHref}
-          rel={whatsappHref === "#" ? undefined : "noreferrer"}
-          target={whatsappHref === "#" ? undefined : "_blank"}
+          href={whatsappHref}
+          rel="noreferrer"
+          target="_blank"
         >
           تواصل معنا
         </Link>
@@ -106,9 +105,9 @@ export function Header() {
               <SheetClose asChild>
                 <Link
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-red-soft transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                  href={contactHref}
-                  rel={whatsappHref === "#" ? undefined : "noreferrer"}
-                  target={whatsappHref === "#" ? undefined : "_blank"}
+                  href={whatsappHref}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   <MessageCircle aria-hidden="true" size={18} />
                   ابدأ عبر واتساب

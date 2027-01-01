@@ -84,9 +84,9 @@ export default function SellYourCarPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-red-soft transition hover:bg-red-700"
-                  href={whatsappHref !== "#" ? whatsappHref : "/about"}
-                  rel={whatsappHref !== "#" ? "noreferrer" : undefined}
-                  target={whatsappHref !== "#" ? "_blank" : undefined}
+                  href={whatsappHref}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   <MessageCircle aria-hidden="true" size={18} />
                   أرسل عبر واتساب

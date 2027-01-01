@@ -38,9 +38,9 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-red-soft transition hover:bg-red-700"
-                href={whatsappHref !== "#" ? whatsappHref : "/cars"}
-                rel={whatsappHref !== "#" ? "noreferrer" : undefined}
-                target={whatsappHref !== "#" ? "_blank" : undefined}
+                href={whatsappHref}
+                rel="noreferrer"
+                target="_blank"
               >
                 ابدأ عبر واتساب
               </Link>
@@ -80,7 +80,7 @@ export function Footer() {
                     </span>
                     <div className="grid gap-1">
                       <p className="text-xs font-bold text-body-copy/52">{item.label}</p>
-                      {item.label === "الهاتف" && showroomInfo.phoneHref ? (
+                      {item.label === "الهاتف" ? (
                         <Link className="text-sm leading-7 text-body-copy/78 transition hover:text-white" href={showroomInfo.phoneHref}>
                           {item.value}
                         </Link>
@@ -107,30 +107,18 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               {showroomInfo.socialLinks.map((item) => {
                 const Icon = socialIcons[item.key as keyof typeof socialIcons];
-                const isActive = Boolean(item.href && item.href !== "#");
 
-                if (!Icon) {
-                  return null;
-                }
-
-                const classes =
-                  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition";
-
-                return isActive ? (
+                return (
                   <Link
                     aria-label={item.label}
-                    className={`${classes} hover:bg-white/10`}
-                    href={item.href!}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition hover:bg-white/10"
+                    href={item.href}
                     key={item.key}
                     rel="noreferrer"
                     target="_blank"
                   >
                     <Icon aria-hidden="true" size={18} />
                   </Link>
-                ) : (
-                  <span aria-hidden="true" className={`${classes} opacity-55`} key={item.key}>
-                    <Icon size={18} />
-                  </span>
                 );
               })}
             </div>
@@ -139,6 +127,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-body-copy/60">
           <p>معرض الأمانة للسيارات</p>
+          <p>مشروع لعرض الأعمال: السيارات والأسعار وبيانات التواصل توضيحية.</p>
           <p dir="ltr">© {new Date().getFullYear()}</p>
         </div>
       </div>
