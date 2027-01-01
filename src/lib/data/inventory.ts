@@ -1,6 +1,7 @@
 import type { Car } from "@/lib/types/car";
 import { createClient } from "@/lib/supabase/server";
 import type { CarsFilters } from "@/lib/utils/car-filters";
+import { searchCars, sortCars } from "@/lib/utils/search-cars";
 import { seedCars } from "./seed-cars";
 
 export type InventoryFilterOptions = {
@@ -27,8 +28,7 @@ function uniqueValues(values: string[]) {
 }
 
 function parseNumber(value: string) {
-  const numericValue = Number(value);
-  return Number.isFinite(numericValue) ? numericValue : undefined;
+  return value ? Number(value) : undefined;
 }
 
 function filterCars(cars: Car[], filters: CarsFilters) {
@@ -111,28 +111,6 @@ export async function getInventory(limit = 48): Promise<Car[]> {
   }
 }
 
-export async function getInventoryCount() {
-  if (!hasSupabaseEnv()) {
-    return seedCars.length;
-  }
-
-  try {
-    const supabase = await createClient();
-    const { count, error } = await supabase
-      .from("cars")
-      .select("*", { count: "exact", head: true });
-
-    if (error) {
-      throw error;
-    }
-
-    return count ?? 0;
-  } catch (error) {
-    logInventoryError("getInventoryCount", error);
-    return 0;
-  }
-}
-
 export async function getFilterOptions(): Promise<InventoryFilterOptions> {
   if (!hasSupabaseEnv()) {
     return seedFilterOptions();
@@ -161,7 +139,7 @@ export async function getFilterOptions(): Promise<InventoryFilterOptions> {
   }
 }
 
-export async function getFilteredCars(filters: CarsFilters): Promise<Car[]> {
+async function queryFilteredCars(filters: CarsFilters): Promise<Car[]> {
   if (!hasSupabaseEnv()) {
     return filterCars(seedCars, filters);
   }
@@ -223,6 +201,12 @@ export async function getFilteredCars(filters: CarsFilters): Promise<Car[]> {
     logInventoryError("getFilteredCars", error);
     return [];
   }
+}
+
+export async function getFilteredCars(filters: CarsFilters): Promise<Car[]> {
+  const cars = await queryFilteredCars(filters);
+
+  return sortCars(searchCars(cars, filters.q), filters.sort);
 }
 
 export async function getCarById(id: string): Promise<Car | null> {
