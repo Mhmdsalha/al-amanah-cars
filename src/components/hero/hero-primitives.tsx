@@ -88,9 +88,9 @@ export function CurvedMediaFrame({
 export function HeroStat({ caption, className, label, value }: HeroStatProps) {
   return (
     <div className={cn("grid gap-1 text-start", className)}>
-      <p className="text-sm font-medium text-body-copy/58">{label}</p>
+      <p className="text-sm font-medium text-body-copy/70">{label}</p>
       <p className="text-3xl font-bold text-white">{value}</p>
-      <p className="text-sm text-body-copy/62">{caption}</p>
+      <p className="text-sm text-body-copy/70">{caption}</p>
     </div>
   );
 }

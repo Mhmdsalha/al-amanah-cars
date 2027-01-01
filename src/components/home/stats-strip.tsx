@@ -39,7 +39,7 @@ function StatCard({
 
       <div className="relative flex items-start justify-between gap-4">
         <div className="grid gap-4">
-          <p className="text-sm font-medium text-body-copy/60">{label}</p>
+          <p className="text-sm font-medium text-body-copy/70">{label}</p>
           <p className="font-heading text-5xl font-bold leading-none text-white md:text-6xl" dir="ltr">
             {animatedValue.toLocaleString("en-US")}
             {suffix ?? ""}
@@ -47,7 +47,7 @@ function StatCard({
           <p className="text-sm text-body-copy/66">مؤشر يعكس حضور المعرض وثقة العملاء</p>
         </div>
 
-        <span className="inline-flex text-red-600">
+        <span className="inline-flex text-red-500">
           <Icon size={30} strokeWidth={1.9} />
         </span>
       </div>

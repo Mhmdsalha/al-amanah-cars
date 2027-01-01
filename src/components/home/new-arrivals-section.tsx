@@ -67,7 +67,7 @@ export function NewArrivalsSection({
               onClick={() => move(1)}
               type="button"
             >
-              <ArrowRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
+              <ArrowRight aria-hidden="true" size={17} />
             </button>
             <button
               aria-label="العناصر التالية"
@@ -75,7 +75,7 @@ export function NewArrivalsSection({
               onClick={() => move(-1)}
               type="button"
             >
-              <ArrowLeft aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={17} />
+              <ArrowLeft aria-hidden="true" size={17} />
             </button>
 
             <Link
@@ -83,7 +83,7 @@ export function NewArrivalsSection({
               href="/cars"
             >
               عرض كل السيارات
-              <ArrowLeft aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={16} />
+              <ArrowLeft aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>

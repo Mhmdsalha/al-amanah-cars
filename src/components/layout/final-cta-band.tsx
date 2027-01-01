@@ -61,7 +61,7 @@ export function FinalCtaBand({
                   {line}
                 </span>
               ))}
-              <span className="text-red-600">.</span>
+              <span className="text-red-500">.</span>
             </h2>
           </div>
 
@@ -88,7 +88,7 @@ export function FinalCtaBand({
         </div>
 
         <div className="glass-panel grid gap-4 rounded-[calc(var(--radius)+0.5rem)] p-5 text-start">
-          <p className="text-sm font-bold text-red-600">قبل الزيارة</p>
+          <p className="text-sm font-bold text-red-500">قبل الزيارة</p>
           {trustItems.map((item) => {
             const Icon = item.icon;
 

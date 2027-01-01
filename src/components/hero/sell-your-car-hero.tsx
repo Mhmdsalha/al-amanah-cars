@@ -44,7 +44,7 @@ export function SellYourCarHero() {
               <div className="glass-panel grid gap-4 rounded-[calc(var(--radius)-0.125rem)] p-5">
                 <div className="flex items-center justify-between gap-4">
                   <div className="grid gap-1 text-start">
-                    <p className="text-sm font-bold text-red-600">ملف العرض</p>
+                    <p className="text-sm font-bold text-red-500">ملف العرض</p>
                     <p className="text-lg font-bold text-white">صور + حالة + سعر متوقع</p>
                   </div>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white">
@@ -58,12 +58,12 @@ export function SellYourCarHero() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="glass-panel grid gap-3 rounded-[calc(var(--radius)-0.125rem)] p-4 text-start">
-                  <Camera aria-hidden="true" className="text-red-600" size={18} />
+                  <Camera aria-hidden="true" className="text-red-500" size={18} />
                   <p className="font-bold text-white">لقطات واضحة</p>
                   <p className="text-sm leading-7 text-body-copy/72">إضاءة جيدة، وزوايا تغطي الحالة بصدق.</p>
                 </div>
                 <div className="glass-panel grid gap-3 rounded-[calc(var(--radius)-0.125rem)] p-4 text-start">
-                  <ImagePlus aria-hidden="true" className="text-red-600" size={18} />
+                  <ImagePlus aria-hidden="true" className="text-red-500" size={18} />
                   <p className="font-bold text-white">تفاصيل تهم المشتري</p>
                   <p className="text-sm leading-7 text-body-copy/72">العداد، الصيانة، والملحوظات الأساسية.</p>
                 </div>
