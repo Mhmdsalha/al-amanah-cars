@@ -37,11 +37,6 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
       return;
     }
 
-    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-      video.load();
-      return;
-    }
-
     video.muted = true;
     video.playsInline = true;
     video
@@ -68,8 +63,6 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
       return undefined;
     }
 
-    const retryTimer = window.setTimeout(playHeroVideo, 420);
-
     playHeroVideo();
 
     function handleVisibilityChange() {
@@ -81,7 +74,6 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      window.clearTimeout(retryTimer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [canLoadVideo, heroVideoMp4Src, playHeroVideo]);
@@ -157,7 +149,6 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
               setIsVideoReady(false);
             }}
             onLoadedData={() => setIsVideoReady(true)}
-            onLoadedMetadata={playHeroVideo}
             onPlaying={() => setIsVideoReady(true)}
             playsInline
             preload="auto"
