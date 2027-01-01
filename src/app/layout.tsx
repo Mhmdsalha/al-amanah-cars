@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Tajawal } from "next/font/google";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         {children}
+        {process.env.GEMINI_API_KEY?.trim() ? <ChatWidget /> : null}
       </body>
     </html>
   );
