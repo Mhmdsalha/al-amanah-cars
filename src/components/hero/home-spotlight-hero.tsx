@@ -22,8 +22,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
   const activeCar = cars[0];
   const supportingCars = cars.slice(1, 4);
   const heroVideoMp4Src =
-    process.env.NEXT_PUBLIC_HERO_VIDEO_MP4_URL ??
-    process.env.NEXT_PUBLIC_HERO_VIDEO_URL ??
+    process.env.NEXT_PUBLIC_HERO_VIDEO_MP4_URL?.trim() ||
     "/videos/hero-drive-1080.mp4";
   const heroVideoWebmSrc = process.env.NEXT_PUBLIC_HERO_VIDEO_WEBM_URL;
   const [isVideoReady, setIsVideoReady] = useState(false);
@@ -37,11 +36,13 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
       return;
     }
 
-    if (video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      video.load();
       return;
     }
 
     video.muted = true;
+    video.playsInline = true;
     video
       .play()
       .then(() => setIsVideoReady(true))
@@ -53,6 +54,8 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
   }, []);
 
   useEffect(() => {
+    const retryTimer = window.setTimeout(playHeroVideo, 420);
+
     playHeroVideo();
 
     function handleVisibilityChange() {
@@ -64,6 +67,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
+      window.clearTimeout(retryTimer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [heroVideoMp4Src, playHeroVideo]);
@@ -128,6 +132,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
             isVideoReady && !hasVideoFailed ? "opacity-100" : "opacity-0"
           }`}
           disablePictureInPicture
+          disableRemotePlayback
           loop
           muted
           onCanPlay={playHeroVideo}
@@ -137,8 +142,10 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
             setIsVideoReady(false);
           }}
           onLoadedData={() => setIsVideoReady(true)}
+          onLoadedMetadata={playHeroVideo}
           onPlaying={() => setIsVideoReady(true)}
           playsInline
+          poster={activeCar.images[0]}
           preload="auto"
           ref={videoRef}
         >
@@ -161,10 +168,10 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
         </div>
 
         <div className="relative grid min-h-[29rem] content-between gap-6 p-5 md:min-h-[31rem] md:p-7 lg:p-8">
-          <div className="grid max-w-[38rem] content-center gap-5 text-start">
+          <div className="grid min-w-0 max-w-[38rem] content-center gap-5 text-start">
             <div className="grid gap-4">
               <h1
-                className="hero-enter grid max-w-full gap-3 break-words font-heading text-4xl font-bold leading-[1.16] text-white sm:text-5xl md:text-6xl md:leading-[1.1] lg:text-7xl"
+                className="hero-enter grid max-w-full gap-3 break-words font-heading text-3xl font-bold leading-[1.16] text-white min-[360px]:text-4xl sm:text-5xl md:text-6xl md:leading-[1.1] lg:text-7xl"
                 style={getHeroEnterStyle(getStaggerDelay(1))}
               >
                 <span>قيادة تليق بك</span>
@@ -180,10 +187,10 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
             </div>
 
             <div
-              className="hero-enter flex flex-wrap items-center gap-3"
+              className="hero-enter grid gap-3 sm:flex sm:flex-wrap sm:items-center"
               style={getHeroEnterStyle(getStaggerDelay(3))}
             >
-              <Button asChild className="min-h-12 rounded-full px-6 text-base">
+              <Button asChild className="min-h-12 w-full rounded-full px-6 text-base sm:w-auto">
                 <Link href="/cars">
                   تصفح السيارات
                   <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={18} />
@@ -191,7 +198,7 @@ export function HomeSpotlightHero({ cars }: HomeSpotlightHeroProps) {
               </Button>
 
               <Link
-                className="inline-flex min-h-12 items-center rounded-full border border-white/10 px-5 text-sm font-bold text-body-copy transition hover:bg-white/5"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/10 px-5 text-sm font-bold text-body-copy transition hover:bg-white/5 sm:w-auto"
                 href={`/cars/${activeCar.id}`}
               >
                 استكشف السيارة المميزة

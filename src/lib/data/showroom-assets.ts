@@ -66,24 +66,24 @@ export const categoryImageMap: Record<CarCategory, string> = {
 
 export const heroCustomerProfiles = [
   {
-    image: "/people/customer-1.jpg",
-    name: "سارة",
-    note: "شراء واضح وسريع",
+    image: "/people/arab-client-family.jpg",
+    name: "عائلة أبو خالد",
+    note: "تسليم مفاتيح بثقة",
   },
   {
-    image: "/people/customer-2.jpg",
-    name: "محمود",
-    note: "متابعة ممتازة",
+    image: "/people/arab-client-business.jpg",
+    name: "مريم",
+    note: "اختيار مهني واضح",
   },
   {
-    image: "/people/customer-3.jpg",
-    name: "لينا",
-    note: "شرح صريح للحالة",
+    image: "/people/arab-client-electric.jpg",
+    name: "ليان وراشد",
+    note: "تجربة كهربائية حديثة",
   },
   {
-    image: "/people/customer-4.jpg",
-    name: "نور",
-    note: "صور وتفاصيل دقيقة",
+    image: "/people/arab-client-detail.jpg",
+    name: "سامي",
+    note: "مقارنة تفاصيل دقيقة",
   },
 ];
 
