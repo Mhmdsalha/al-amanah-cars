@@ -1,6 +1,9 @@
 const endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const defaultModel = "gemini-3.5-flash-lite";
+// Covers every attempt together, and stays below the route's 30 second limit.
 const timeoutMs = 20_000;
+// The free tier often answers 503 for a moment when Google is busy, so a short wait usually fixes it.
+const retryDelaysMs = [500, 1500];
 
 export type GeminiTurn = { role: "assistant" | "user"; text: string };
 
@@ -15,9 +18,21 @@ type InteractionBody = {
   steps?: Array<{ content?: Array<{ text?: string; type?: string }>; type?: string }>;
 };
 
+async function postWithRetry(request: RequestInit) {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(endpoint, request);
+
+    if (response.status < 500 || attempt === retryDelaysMs.length) {
+      return response;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, retryDelaysMs[attempt]));
+  }
+}
+
 /** Sends the conversation to Gemini and returns its JSON answer, parsed but not validated. */
 export async function askGemini(systemInstruction: string, turns: GeminiTurn[], schema: object): Promise<unknown> {
-  const response = await fetch(endpoint, {
+  const response = await postWithRetry({
     body: JSON.stringify({
       generation_config: { max_output_tokens: 1200, thinking_level: "low" },
       input: turns.map((turn) => ({
