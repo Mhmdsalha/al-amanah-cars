@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Bot } from "lucide-react";
 
@@ -10,6 +11,11 @@ export function ChatWidget() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [wasOpened, setWasOpened] = useState(false);
+  const isStaffPage = /^\/(dashboard|login)(\/|$)/.test(usePathname());
+
+  if (isStaffPage) {
+    return null;
+  }
 
   return (
     <>

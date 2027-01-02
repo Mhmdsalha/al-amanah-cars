@@ -1,5 +1,6 @@
 import type { Car } from "@/lib/types/car";
-import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { createPublicClient } from "@/lib/supabase/server";
 import type { CarsFilters } from "@/lib/utils/car-filters";
 import { searchCars, sortCars } from "@/lib/utils/search-cars";
 import { seedCars } from "./seed-cars";
@@ -11,13 +12,7 @@ export type InventoryFilterOptions = {
 };
 
 const carSelectFields =
-  "id,title,brand,category,year,mileage,price,fuel_type,transmission,color,condition,description,images,is_featured,created_at";
-
-function hasSupabaseEnv() {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
-}
+  "id,title,brand,category,year,mileage,price,fuel_type,transmission,color,condition,description,images,is_featured,status,created_at";
 
 function logInventoryError(source: string, error: unknown) {
   console.error(`[inventory] ${source} failed`, error);
@@ -93,7 +88,7 @@ export async function getInventory(limit = 48): Promise<Car[]> {
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("cars")
       .select(carSelectFields)
@@ -117,7 +112,7 @@ export async function getFilterOptions(): Promise<InventoryFilterOptions> {
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("cars")
       .select("brand,transmission,fuel_type")
@@ -145,7 +140,7 @@ async function queryFilteredCars(filters: CarsFilters): Promise<Car[]> {
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     let query = supabase.from("cars").select(carSelectFields).order("created_at", { ascending: false });
 
     if (filters.brand) {
@@ -215,7 +210,7 @@ export async function getCarById(id: string): Promise<Car | null> {
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("cars")
       .select(carSelectFields)
@@ -233,22 +228,21 @@ export async function getCarById(id: string): Promise<Car | null> {
   }
 }
 
-const uuidPattern = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i;
+const carIdPattern = /^[a-z0-9-]{1,64}$/;
 
 /** Returns the cars that still exist, in the order asked for, or null when they could not be loaded. */
 export async function getCarsByIds(ids: string[]): Promise<Car[] | null> {
   let cars: Car[] = seedCars;
 
   if (hasSupabaseEnv()) {
-    // One malformed id, such as an old demo id saved on a visitor's device, would fail the whole query.
-    const validIds = ids.filter((id) => uuidPattern.test(id));
+    const validIds = ids.filter((id) => carIdPattern.test(id));
 
     if (!validIds.length) {
       return [];
     }
 
     try {
-      const supabase = await createClient();
+      const supabase = createPublicClient();
       const { data, error } = await supabase.from("cars").select(carSelectFields).in("id", validIds);
 
       if (error) {

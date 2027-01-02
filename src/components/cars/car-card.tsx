@@ -94,7 +94,11 @@ export function CarCard({
               </div>
             )}
 
-            {!hideBadge ? (
+            {car.status === "reserved" ? (
+              <Badge className="absolute right-4 top-4 z-10 rounded-full px-4 py-2 text-sm font-bold" variant="featured">
+                محجوزة
+              </Badge>
+            ) : !hideBadge ? (
               <Badge className="absolute right-4 top-4 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-bold shadow-glass-soft" variant="new">
                 <BadgeIcon aria-hidden="true" size={14} />
                 {badgeContent.label}

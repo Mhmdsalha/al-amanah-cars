@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Camera, CircleDollarSign, FileText, MessageCircle } from "lucide-react";
+import { SellForm } from "@/components/forms/sell-form";
 import { SellYourCarHero } from "@/components/hero/sell-your-car-hero";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { RedDotHeading } from "@/components/shared/red-dot-heading";
+import { canSaveSellRequests } from "@/lib/supabase/env";
 import { createWhatsAppLink } from "@/lib/utils/whatsapp-link";
 
 export const metadata: Metadata = {
@@ -47,7 +49,7 @@ export default function SellYourCarPage() {
     <>
       <Header />
       <main className="min-h-screen bg-navy-950 text-body-copy">
-        <SellYourCarHero />
+        <SellYourCarHero formHref={canSaveSellRequests() ? "#sell-form" : "#sell-checklist"} />
 
         <section className="relative z-10 overflow-hidden rounded-b-[2.25rem] rounded-t-[2.25rem] bg-white py-16 text-navy-950 md:rounded-b-[3.25rem] md:rounded-t-[3.25rem]">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 md:px-8 lg:grid-cols-3">
@@ -73,6 +75,20 @@ export default function SellYourCarPage() {
             })}
           </div>
         </section>
+
+        {canSaveSellRequests() ? (
+          <section className="scroll-mt-20 py-12 md:py-16" id="sell-form">
+            <div className="mx-auto max-w-3xl px-4 md:px-8">
+              <div className="relative grid gap-6 rounded-[1.75rem] bg-white p-5 text-navy-950 md:p-8">
+                <div className="grid gap-2">
+                  <h2 className="font-heading text-3xl font-bold">أرسل تفاصيل سيارتك</h2>
+                  <p className="text-base leading-8 text-slate-700">نراجعها ونتواصل معك على رقم هاتفك.</p>
+                </div>
+                <SellForm />
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="bg-[linear-gradient(180deg,_#0B1220_0%,_#101A2E_100%)] py-16" id="sell-checklist">
           <div className="mx-auto grid max-w-7xl gap-6 px-4 md:px-8 lg:grid-cols-[1.05fr_0.95fr]">

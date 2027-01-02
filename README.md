@@ -13,7 +13,7 @@ Al Amanah Cars is designed for a dealership or showroom that needs a fast, moder
 - New arrivals and electric vehicles carousel sections.
 - Inventory listing page with filters for brand, category, year, price, mileage, fuel type, and transmission.
 - Vehicle detail pages with specs, pricing, WhatsApp inquiry links, and related vehicles.
-- Sell-your-car page with a guided submission-oriented experience.
+- Sell-your-car form with photos, and a staff dashboard for cars and sell requests.
 - Price estimate page that compares a car with similar demo references and shows a range. Gemini only turns a typed description into form fields; the price is calculated in code.
 - Favorites saved on the visitor's device, without an account, and a shareable comparison of up to three cars.
 - About page with showroom positioning, contact details, and trust messaging.
@@ -38,7 +38,7 @@ src/
   components/          Reusable UI, layout, hero, home, and car components
   lib/
     data/              Seed inventory and data loaders
-    supabase/          Supabase client, server, and middleware helpers
+    supabase/          Server-only Supabase access, staff checks, and attempt limits
     types/             Shared TypeScript types
     utils/             Formatting, filters, WhatsApp, and UI helpers
 public/
@@ -105,19 +105,21 @@ The app works without Supabase credentials by falling back to the seeded invento
 
 ## Supabase Setup
 
-Use the starter schema in:
+Without Supabase the site shows the demo cars, and the dashboard and the sell form stay off.
 
-```txt
-supabase/schema.sql
-```
+1. Run `supabase/schema.sql` in the SQL editor of a new project, **before** connecting the site to it.
+2. In Authentication settings, turn off new user sign-ups.
+3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
+4. `node --env-file=.env.local scripts/seed-cars.mjs` adds the demo cars.
+5. `node --env-file=.env.local scripts/add-staff.mjs` creates a staff login for `/dashboard`.
 
-The schema includes:
+How access is protected:
 
-- `cars`
-- `sell_requests`
-- `vehicle-images` storage bucket
-
-For production, keep service-role credentials private and never expose them in client-side code.
+- Row level security is on for every table. Visitors can read unsold cars and nothing else.
+- Only users listed in `staff` can use the dashboard. Every page and action checks this, and the database checks it again.
+- The browser never talks to Supabase. Sessions are in `HttpOnly` cookies, and the keys stay on the server.
+- Sell request photos are in a private bucket. Photos are redrawn on upload, which removes location data.
+- Login attempts and sell requests are limited per visitor, counted in the database.
 
 ## Scripts
 

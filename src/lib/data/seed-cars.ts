@@ -1,6 +1,6 @@
 import type { Car } from "@/lib/types/car";
 
-export const seedCars: Car[] = [
+const demoCars: Array<Omit<Car, "status">> = [
   {
     id: "seed-bmw-m4",
     title: "بي إم دبليو M4 كومبيتيشن",
@@ -318,3 +318,5 @@ export const seedCars: Car[] = [
     created_at: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
   },
 ];
+
+export const seedCars: Car[] = demoCars.map((car) => ({ ...car, status: "available" }));
