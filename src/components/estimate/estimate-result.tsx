@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import type { CarSpecs, Estimate } from "@/lib/estimate/engine";
 import { type ReferenceModel, conditionLabels } from "@/lib/estimate/types";
@@ -23,6 +24,12 @@ export function EstimateResult({ car, estimate, model }: EstimateResultProps) {
     `مرحباً، أريد بيع سيارتي: ${title}، ${specs}.`,
     estimate ? `التقدير على الموقع: من ${formatPrice(estimate.low)} إلى ${formatPrice(estimate.high)}.` : "أريد تقديراً لسعرها.",
   ].join("\n");
+  const sellParams = new URLSearchParams({
+    car_brand: model.brand,
+    car_mileage: String(car.mileage),
+    car_model: model.name,
+    car_year: String(car.year),
+  });
 
   return (
     <div className="grid gap-6 rounded-[1.75rem] bg-navy-950 p-6 text-body-copy md:p-8">
@@ -75,6 +82,12 @@ export function EstimateResult({ car, estimate, model }: EstimateResultProps) {
         <MessageCircle aria-hidden="true" size={18} />
         أرسلها للمعرض على واتساب
       </a>
+      <Link
+        className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+        href={`/sell-your-car?${sellParams}#sell-form`}
+      >
+        كمّل لصفحة بيع سيارتك
+      </Link>
 
       {estimate ? (
         <p className="text-xs leading-6 text-body-copy/75">

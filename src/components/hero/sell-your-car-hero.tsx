@@ -3,7 +3,7 @@ import { ArrowUpRight, Camera, ImagePlus, UploadCloud } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroShell, getHeroEnterStyle } from "./hero-primitives";
 
-export function SellYourCarHero() {
+export function SellYourCarHero({ formHref }: { formHref: string }) {
   return (
     <HeroShell
       className="bg-[linear-gradient(180deg,_#0B1220_0%,_#101A2E_100%)] pb-16 pt-12"
@@ -25,7 +25,7 @@ export function SellYourCarHero() {
 
           <div className="hero-enter flex flex-wrap items-center gap-3" style={getHeroEnterStyle(300)}>
             <Button asChild className="rounded-full px-6">
-              <Link href="#sell-checklist">
+              <Link href={formHref}>
                 جهّز البيانات
                 <ArrowUpRight aria-hidden="true" className="rtl:[transform:scaleX(-1)]" size={18} />
               </Link>

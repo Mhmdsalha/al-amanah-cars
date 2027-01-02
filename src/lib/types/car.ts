@@ -1,5 +1,7 @@
 export type CarCategory = "german" | "korean" | "electric";
 
+export type CarStatus = "available" | "reserved" | "sold";
+
 export type SellRequestStatus = "new" | "reviewed" | "listed" | "rejected";
 
 export interface Car {
@@ -17,6 +19,7 @@ export interface Car {
   description: string | null;
   images: string[];
   is_featured: boolean;
+  status: CarStatus;
   created_at: string;
 }
 
@@ -27,7 +30,7 @@ export interface SellRequest {
   car_brand: string;
   car_model: string;
   car_year: number;
-  car_mileage: number | null;
+  car_mileage: number;
   car_price: number | null;
   car_description: string | null;
   images: string[];

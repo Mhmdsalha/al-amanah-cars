@@ -1,16 +1,18 @@
 import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
 
 // Pages are prerendered, so scripts cannot carry a per-request nonce and Next.js needs inline scripts.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co",
+  `img-src 'self' data: blob:${supabaseUrl ? ` ${supabaseUrl.origin}` : ""}`,
   "font-src 'self'",
   "media-src 'self' https:",
-  `connect-src 'self' https://*.supabase.co${isDevelopment ? " ws:" : ""}`,
+  // Browsers never talk to Supabase directly. Every request goes through the server.
+  `connect-src 'self'${isDevelopment ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -29,13 +31,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  experimental: {
+    // Photos are shrunk in the browser first. Vercel rejects bodies over 4.5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
+    remotePatterns: supabaseUrl
+      ? [new URL("/storage/v1/object/public/car-images/**", supabaseUrl)]
+      : [],
   },
   poweredByHeader: false,
   reactStrictMode: true,

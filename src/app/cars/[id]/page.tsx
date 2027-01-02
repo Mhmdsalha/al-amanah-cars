@@ -9,6 +9,7 @@ import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getCarById, getRelatedCars } from "@/lib/data/inventory";
 import { showroomInfo, siteUrl } from "@/lib/site";
@@ -56,7 +57,7 @@ function buildStructuredData(car: Car) {
     name: car.title,
     offers: {
       "@type": "Offer",
-      availability: "https://schema.org/InStock",
+      availability: `https://schema.org/${car.status === "reserved" ? "Reserved" : "InStock"}`,
       price: car.price,
       priceCurrency: "JOD",
       url: `${siteUrl}/cars/${car.id}`,
@@ -118,6 +119,11 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
             <aside className="glass-panel self-start rounded-[calc(var(--radius)+0.5rem)] p-6 lg:sticky lg:top-28">
               <div className="grid gap-6">
                 <div className="grid gap-3 border-b border-white/10 pb-5 text-start">
+                  {car.status === "reserved" ? (
+                    <Badge className="w-fit px-4 py-2 text-sm" variant="featured">
+                      محجوزة حاليًا
+                    </Badge>
+                  ) : null}
                   <h1 className="font-heading text-3xl font-bold leading-[1.35] text-white md:text-4xl">{car.title}</h1>
                   <p className="whitespace-nowrap text-start text-3xl font-bold text-white md:text-4xl">
                     <span dir="ltr">{formatPrice(car.price)}</span>

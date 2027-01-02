@@ -130,6 +130,9 @@ export function Footer() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-body-copy/70">
           <p>معرض الأمانة للسيارات</p>
+          <Link className="inline-flex min-h-11 items-center hover:text-white" href="/privacy">
+            سياسة الخصوصية
+          </Link>
           <p dir="ltr">© {new Date().getFullYear()}</p>
         </div>
       </div>

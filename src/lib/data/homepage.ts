@@ -1,5 +1,6 @@
 import type { Car, CarCategory } from "@/lib/types/car";
-import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { createPublicClient } from "@/lib/supabase/server";
 import { isNewArrival } from "@/lib/utils/is-new-arrival";
 import { getInventory } from "./inventory";
 import { seedCars } from "./seed-cars";
@@ -58,12 +59,6 @@ const defaultBrands = [
   "فولكسفاغن",
 ];
 
-function hasSupabaseEnv() {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
-}
-
 async function getCategoryCounts() {
   if (!hasSupabaseEnv()) {
     return seedCars.reduce<Record<CarCategory, number>>(
@@ -76,7 +71,7 @@ async function getCategoryCounts() {
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const results = await Promise.all(
       (["german", "korean", "electric"] as CarCategory[]).map(async (category) => {
         const { count } = await supabase

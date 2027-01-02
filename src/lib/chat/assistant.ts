@@ -33,6 +33,7 @@ function describeCar(car: Car) {
     `اللون: ${car.color}`,
     `الحالة: ${car.condition}`,
     `الفئة: ${categoryLabels[car.category]}`,
+    car.status === "reserved" ? "محجوزة حاليًا، وليست متاحة للبيع" : "",
     car.description ?? "",
   ].join(" | ");
 }

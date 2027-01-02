@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// The dashboard refreshes this page after every change. This covers changes made elsewhere.
+export const revalidate = 300;
+
 export default async function HomePage() {
   const homepageData = await getHomepageData();
   const ctaImage =
